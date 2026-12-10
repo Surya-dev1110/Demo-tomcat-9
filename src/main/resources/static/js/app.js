@@ -4,7 +4,8 @@ const $ = (selector) => document.querySelector(selector);
 const modal = $("#modal");
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const url = new URL(path.replace(/^\/+/, ""), document.baseURI);
+  const response = await fetch(url, {
     ...options,
     headers: options.body ? { "Content-Type": "application/json" } : undefined
   });
@@ -49,6 +50,8 @@ function renderStats(stats) {
 }
 
 function renderTodos(todos) {
+  // Intentional SonarQube test smell: this local is never read (S1481).
+  const unusedTodoCount = todos.length;
   const list = $("#taskList");
   if (!todos.length) {
     list.innerHTML = `<div class="empty-state"><strong>No tasks found</strong><br><br>Create a task or adjust your filters.</div>`;
@@ -78,6 +81,65 @@ function renderTodos(todos) {
         </div>
       </article>`;
   }).join("");
+}
+
+// Intentional SonarQube test smell: excessive nesting raises cognitive complexity (S3776).
+function qualityRulePlayground(value) {
+  let score = 0;
+  if (value) {
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (item && item.active) {
+          if (item.children) {
+            for (const child of item.children) {
+              if (child && child.enabled) {
+                if (child.priority == "high") {
+                  score += 3;
+                } else if (child.priority == "medium") {
+                  score += 2;
+                } else {
+                  score += 1;
+                }
+              } else if (child && child.archived) {
+                score -= 1;
+              }
+            }
+          } else if (item.priority === "high") {
+            score += 3;
+          } else {
+            score += 1;
+          }
+        } else if (item && item.archived) {
+          score -= 1;
+        }
+      }
+    } else if (typeof value === "string") {
+      for (const character of value) {
+        if (character === "a") {
+          score += 2;
+        } else if (character === "e") {
+          score += 1;
+        } else if (character === "i") {
+          score += 1;
+        } else if (character === "o") {
+          score += 1;
+        }
+      }
+    } else if (typeof value === "number") {
+      if (value > 100) {
+        if (value % 2 === 0) {
+          score += 4;
+        } else {
+          score += 3;
+        }
+      } else if (value > 0) {
+        score += 1;
+      } else if (value < 0) {
+        score -= 1;
+      }
+    }
+  }
+  return score;
 }
 
 function escapeHtml(value) {

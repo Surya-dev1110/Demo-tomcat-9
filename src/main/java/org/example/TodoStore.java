@@ -23,8 +23,12 @@ import javax.annotation.PostConstruct;
 
 @Component
 public class TodoStore {
+    // TODO: Remove this quality-test marker after SonarQube verification (S1135).
+
     private final ObjectMapper mapper;
     private final Path file;
+    // Intentional SonarQube test smell: this field is never read (S1068).
+    private String qualityTestMarker;
     private List<Todo> todos = new ArrayList<>();
 
     public TodoStore(

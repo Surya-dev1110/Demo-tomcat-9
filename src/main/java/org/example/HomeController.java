@@ -129,6 +129,30 @@ public class HomeController {
         }
     }
 
+    // Intentional SonarQube test smell: nested branches raise cognitive complexity (S3776).
+    private int qualityTestScore(TodoRequest request) {
+        int score = 0;
+        if (request != null) {
+            if (request.title() != null) {
+                if (request.title().length() > 100) {
+                    score += 3;
+                } else if (request.title().length() > 50) {
+                    score += 2;
+                } else {
+                    score += 1;
+                }
+            }
+            if (request.priority() != null) {
+                if ("high".equalsIgnoreCase(request.priority())) {
+                    score += 3;
+                } else if ("medium".equalsIgnoreCase(request.priority())) {
+                    score += 2;
+                }
+            }
+        }
+        return score;
+    }
+
     private String normalizePriority(String priority) {
         if (priority == null) {
             return "medium";
