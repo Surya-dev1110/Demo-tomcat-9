@@ -1,0 +1,41 @@
+[ {
+  "id" : "d1e7f3b1-8f22-4f18-a2e2-7ca7dbb62101",
+  "title" : "Prepare project presentation",
+  "description" : "Review the demo flow and prepare key talking points.",
+  "priority" : "high",
+  "category" : "Work",
+  "dueDate" : "2026-12-12",
+  "completed" : false,
+  "createdAt" : "2026-12-10T18:00:00Z",
+  "updatedAt" : "2026-12-10T18:00:00Z"
+}, {
+  "id" : "9c4f2b10-35a6-4de8-bf7a-53ab1ce45503",
+  "title" : "Book design review",
+  "description" : "Find a time with the design team for the next review.",
+  "priority" : "low",
+  "category" : "Personal",
+  "dueDate" : "2026-12-18",
+  "completed" : true,
+  "createdAt" : "2026-12-08T09:15:00Z",
+  "updatedAt" : "2026-12-10T10:00:00Z"
+}, {
+  "id" : "176d6998-4eb1-4b91-9051-975d4c383923",
+  "title" : "Complete sonar qube setup",
+  "description" : "",
+  "priority" : "high",
+  "category" : "General",
+  "dueDate" : "2026-12-11",
+  "completed" : false,
+  "createdAt" : "2026-12-10T23:33:20.1343868+05:30",
+  "updatedAt" : "2026-12-10T23:33:20.1343868+05:30"
+}, {
+  "id" : "2a6b9ef5-c8ad-48a7-9a21-3e0d7cc24402",
+  "title" : "Review pull request",
+  "description" : "Check the latest implementation and leave focused feedback.",
+  "priority" : "medium",
+  "category" : "Development",
+  "dueDate" : "2026-12-14",
+  "completed" : false,
+  "createdAt" : "2026-12-09T17:30:00Z",
+  "updatedAt" : "2026-12-10T23:34:13.5242517+05:30"
+} ]
