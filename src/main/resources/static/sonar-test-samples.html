@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Missing lang attribute on html (Web:S5254) and missing title in head (Web:PageWithoutTitleCheck). -->
+<html>
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+  <!-- TODO: Remove sample HTML page after SonarQube verification (Web:S1135). -->
+  <!-- FIXME: Intentional marker for SonarQube (Web:S1134). -->
+
+  <!-- Deprecated presentation tags <b> and <i> (Web:BoldAndItalicTagsCheck). -->
+  <p><b>Warning:</b> <i>Intentional SonarQube HTML issues</i></p>
+
+  <!-- Image missing alt attribute (Web:ImgWithoutAltCheck). -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=">
+
+  <!-- Duplicate ID attributes (Web:DuplicateIdCheck). -->
+  <div id="duplicate-sample-id">First element</div>
+  <div id="duplicate-sample-id">Second element</div>
+
+  <!-- Non-interactive element with click handler (Web:MouseEventWithoutKeyboardEquivalentCheck). -->
+  <div onclick="void(0)">Clickable div without keyboard handler</div>
+
+  <!-- Table missing caption (Web:TableWithoutCaptionCheck), missing th (Web:S5256), and deprecated border attr. -->
+  <table border="1">
+    <tr>
+      <td>Cell 1</td>
+      <td>Cell 2</td>
+    </tr>
+  </table>
+
+  <!-- Empty href / javascript link (Web:LinkToNothingCheck). -->
+  <a href="javascript:void(0)">Dead link</a>
+</body>
+</html>

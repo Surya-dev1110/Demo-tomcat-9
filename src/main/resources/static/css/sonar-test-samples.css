@@ -1,0 +1,25 @@
+/* Intentional SonarQube CSS test samples. */
+
+/* Duplicate property in declaration block (css:S4656) & missing generic font-family (css:S4649). */
+.sonar-sample-card {
+  color: #20212a;
+  color: #404252;
+  font-family: Arial;
+  margin-left: 12px;
+  margin: 8px; /* Shorthand overrides longhand (css:S4655). */
+}
+
+/* Duplicate selector (css:S4666). */
+.sonar-sample-card {
+  padding: 10px;
+}
+
+/* Unknown property (css:S4654). */
+.sonar-unknown-prop {
+  colr: #ff0000;
+  background-color: #ffffff;
+}
+
+/* Empty rule block (css:S4658). */
+.sonar-empty-rule {
+}
